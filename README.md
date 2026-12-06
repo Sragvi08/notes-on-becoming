@@ -46,14 +46,15 @@ Use Node.js 24 and npm. On Windows PowerShell, use `npm.cmd` if the npm PowerShe
 | --- | --- |
 | `DATABASE_URL` | Server-only Postgres connection string. Use the provider’s pooled URL with TLS for Vercel. |
 | `JOURNAL_SESSION_SECRET` | Server-only random value of at least 32 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Use a separate value for each environment. |
-| `BLOB_READ_WRITE_TOKEN` | Server-only token for the connected private Blob store. |
+| `BLOB_READ_WRITE_TOKEN` | Server-only token when the private Blob connection uses static credentials. |
+| `BLOB_STORE_ID` | Set automatically for a Vercel private Blob connection that uses OIDC. Vercel supplies the short-lived token. |
 | `JOURNAL_ORIGIN` | Exact origin with no trailing slash. Set http://localhost:3000 for local development. For a Vercel deployment, leaving it unset uses HTTPS and the request hostname supplied by Vercel. |
 
 Run `npm run test:browser` with Chrome installed to exercise the visitor and member flows at desktop and mobile widths. Set `BROWSER_EXECUTABLE` to a Chromium executable if you use another supported browser such as Edge. The automated suites use embedded Postgres and an in-memory Blob substitute. They require no service credentials. Keep .env files, database credentials, recovery codes, and journal exports out of Git.
 
 ## Vercel deployment
 
-1. Connect the Vercel project to a Postgres database, such as Neon from the Marketplace. Set `DATABASE_URL` if the integration uses a different variable name. Give Preview its own database and private Blob store. Use the existing private Blob store for Production by setting `BLOB_READ_WRITE_TOKEN`.
+1. Connect separate Postgres databases to Preview and Production. The Vercel project uses Neon for both. Set `DATABASE_URL` if the integration uses a different variable name. Preview has its own private Blob store connected through OIDC. Production uses the existing private Blob store and its `BLOB_READ_WRITE_TOKEN`.
 2. Set `JOURNAL_SESSION_SECRET` in each environment and enable Vercel’s system environment variables so the app can recognize Vercel and use its client IP header. Leave `JOURNAL_ORIGIN` unset for changing Preview URLs, or set it to the exact HTTPS origin of a fixed deployment.
 3. Apply the schema to each target database before testing or releasing. Run `npm run db:migrate` with that environment’s `DATABASE_URL`, or run `src/account-schema.sql` in the provider’s SQL console. No archive migration is required.
 4. Deploy the feature branch as a Preview after review. Verify the public demo and exercise signup, save, sign-out, sign-in, and recovery on the preview with test accounts. Merge and deploy to Production after approval.
