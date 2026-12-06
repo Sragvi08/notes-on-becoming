@@ -1,38 +1,18 @@
 {
   "functions": {
     "api/journal.js": {
-      "includeFiles": "src/{journal,signin}.html"
+      "includeFiles": "src/generated/*.html"
     }
   },
   "rewrites": [
-    {
-      "source": "/api/archive",
-      "destination": "/api/journal?route=archive"
-    },
-    {
-      "source": "/auth/options",
-      "destination": "/api/journal?route=options"
-    },
-    {
-      "source": "/auth/verify",
-      "destination": "/api/journal?route=verify"
-    },
-    {
-      "source": "/owner",
-      "destination": "/api/journal?route=owner"
-    },
-    {
-      "source": "/logout",
-      "destination": "/api/journal?route=logout"
-    },
-    {
-      "source": "/login",
-      "destination": "/api/journal?route=home"
-    },
-    {
-      "source": "/",
-      "destination": "/api/journal?route=home"
-    }
+    { "source": "/", "destination": "/api/journal?route=home" },
+    { "source": "/demo", "destination": "/api/journal?route=demo" },
+    { "source": "/login", "destination": "/api/journal?route=login" },
+    { "source": "/signup", "destination": "/api/journal?route=signup" },
+    { "source": "/recover", "destination": "/api/journal?route=recover" },
+    { "source": "/journal", "destination": "/api/journal?route=journal" },
+    { "source": "/logout", "destination": "/api/journal?route=logout" },
+    { "source": "/api/archive", "destination": "/api/journal?route=archive" }
   ],
-  "buildCommand": "node src/build-vercel.mjs"
+  "buildCommand": "npm run build"
 }
